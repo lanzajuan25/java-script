@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Aprende sobre la sentencia prompt() y alert() en JavaScript con demostraciones interactivas y un diseño web moderno y responsivo.">
+    <title>Trabajo 14 - JavaScript PROMPT & ALERT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="index.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="fs-4">JS</span> PromptAlert
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html" id="nav-home">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="algoritmo.html" id="nav-algo">Algoritmo Letra</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5 my-auto animate-fade-in">
+        <div class="row g-5 align-items-center">
+
+            <div class="col-lg-6">
+                <span class="badge badge-prompt px-3 py-2 rounded-pill mb-3">JavaScript Basics</span>
+                <h1 class="display-4 mb-4 gradient-title" id="main-title">Trabajo 14 JavaScript PROMPT</h1>
+                <p class="lead text-secondary mb-4">
+                    La sentencia <code>prompt()</code> mostrará un cuadro de diálogo para que el usuario
+                    ingrese un dato. Se puede proporcionar un mensaje que se colocará sobre
+                    el campo de texto. El valor que devuelve es una cadena que representa lo
+                    que el usuario ingresó.
+                </p>
+                <p class="text-secondary mb-4">
+                    Tradicionalmente, estas funciones detienen la ejecución del hilo principal del navegador. Hoy en
+                    día,
+                    se prefiere simular este comportamiento usando elementos integrados en la interfaz de usuario para
+                    mejorar la experiencia y la estética visual.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <button class="btn btn-premium-primary" onclick="runNativePrompt()" id="btn-native">
+                        Probar Diálogo Nativo
+                    </button>
+                    <a href="algoritmo.html" class="btn btn-premium-secondary" id="link-to-algo">
+                        Ver Algoritmo Letra &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-card">
+                    <h2 class="h3 mb-4"><span class="gradient-accent">Simulador</span> Interactivo</h2>
+                    <p class="text-secondary mb-4 small">
+                        Ingresa tu nombre abajo para experimentar cómo se procesa la información y se muestra un saludo
+                        personalizado sin interrumpir tu navegación.
+                    </p>
+
+                    <div class="mb-4">
+                        <label for="input-nombre" class="form-label text-secondary small fw-bold">¿Cuál es tu
+                            nombre?</label>
+                        <input type="text" class="form-control custom-input" id="input-nombre"
+                            placeholder="Escribe tu nombre aquí..." autocomplete="off">
+                    </div>
+
+                    <button class="btn btn-premium-primary w-100 mb-3" onclick="simulateGreeting()" id="btn-simulate">
+                        Enviar & Saludar
+                    </button>
+
+                    <div id="simulated-alert-container" style="display: none;">
+                        <div class="output-box">
+                            <span class="badge badge-alert px-2 py-1 rounded mb-2 small">Alerta Simulada</span>
+                            <div class="fw-medium text-white" id="simulated-alert-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center text-secondary small">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 JS PromptAlert - Diseñado con Bootstrap 5 y CSS personalizado</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Native Implementation
+        function runNativePrompt() {
+            let nombre = prompt("¿Cuál es tu nombre?");
+            if (nombre !== null && nombre.trim() !== "") {
+                alert("Hola " + nombre + ", bienvenido a JavaScript!");
+            } else if (nombre !== null) {
+                alert("Hola invitado, bienvenido a JavaScript!");
+            }
+        }
+
+        // Beautiful In-Page Simulation
+        function simulateGreeting() {
+            const inputField = document.getElementById("input-nombre");
+            const alertContainer = document.getElementById("simulated-alert-container");
+            const alertText = document.getElementById("simulated-alert-text");
+
+            let nombreVal = inputField.value.trim();
+            if (nombreVal === "") {
+                nombreVal = "invitado";
+            }
+
+            alertText.innerHTML = `Hola <span class="text-info fw-bold">${nombreVal}</span>, ¡bienvenido a JavaScript! <br><small class="text-secondary mt-1 d-block">Este saludo emula un alert() estilizado en la interfaz.</small>`;
+
+            // Show with dynamic fading
+            alertContainer.style.display = "none";
+            setTimeout(() => {
+                alertContainer.style.display = "block";
+            }, 50);
+        }
+    </script>
+</body>
+
+</html>
